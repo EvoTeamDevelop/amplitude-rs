@@ -1,0 +1,10 @@
+[env]
+CARGO_PROFILE = { value = "release", condition = { env_not_set = ["CARGO_PROFILE"] } }
+
+[tasks.lint]
+command = "cargo"
+args = ["clippy", "--all-targets", "--all-features", "--profile", "${CARGO_PROFILE}", "--", "-D", "warnings"]
+
+[tasks.format]
+command = "cargo"
+args = ["fmt"]

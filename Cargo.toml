@@ -1,0 +1,38 @@
+[package]
+name = "amplitude-rs"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Unofficial Amplitude analytics and Experiment SDK (HTTP V2 API): batching, retries, offline storage, sessions, feature flags"
+license = "MIT"
+repository = "https://github.com/EvoTeamDevelop/amplitude-rs"
+readme = "README.md"
+keywords = ["amplitude", "analytics", "experiment", "feature-flags", "telemetry"]
+categories = ["api-bindings", "web-programming"]
+include = ["src/**", "README.md", "LICENSE", "Cargo.toml"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[dependencies]
+async-trait = "0.1.89"
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.150"
+thiserror = "2.0.18"
+tracing = "0.1.44"
+# native-tls so mobile apps control TLS backend (e.g. vendored openssl on iOS)
+reqwest = { version = "0.13.4", default-features = false, features = ["json", "query", "native-tls"] }
+tokio = { version = "1.52.3", default-features = false, features = ["rt", "sync", "time", "macros"] }
+uuid = { version = "1.23.1", features = ["v4"] }
+
+[dev-dependencies]
+axum = "0.8.9"
+tokio = { version = "1.52.3", features = ["macros", "rt-multi-thread", "net", "time"] }
+
+[features]
+default = []
+# Mobile/client profile: offline file storage, sessions, device context.
+client = []
+# Amplitude Experiment: feature flags / A-B tests via remote evaluation.
+# Combine with "client" for the file-backed variant store.
+experiment = []
